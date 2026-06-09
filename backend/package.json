@@ -1,0 +1,30 @@
+{
+  "name": "remote-browser-backend",
+  "version": "1.0.0",
+  "description": "Backend API and WebSocket server for remote browser management",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "nodemon --watch src --ext ts --exec ts-node src/index.ts"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "socket.io": "^4.7.5",
+    "dockerode": "^4.0.2",
+    "playwright-core": "^1.44.0",
+    "uuid": "^9.0.1",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "@types/node": "^20.12.12",
+    "@types/express": "^4.17.21",
+    "@types/cors": "^2.8.17",
+    "@types/dockerode": "*",
+    "@types/uuid": "*",
+    "ts-node": "^10.9.2",
+    "nodemon": "^3.1.0"
+  }
+}

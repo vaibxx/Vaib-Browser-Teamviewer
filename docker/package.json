@@ -1,0 +1,8 @@
+{
+  "name": "remote-browser-container",
+  "version": "1.0.0",
+  "main": "launch.js",
+  "dependencies": {
+    "playwright": "^1.44.0"
+  }
+}

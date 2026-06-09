@@ -1,0 +1,38 @@
+services:
+  # Dummy service to automate building and registering the browser container image
+  # so that it is available in the host Docker daemon for Dockerode to spawn.
+  browser-image-builder:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    image: remote-browser-image:latest
+    entrypoint: ["echo", "Remote browser image built and cached successfully."]
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      # Mount host Docker socket so the backend can manage sibling containers
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - PORT=3000
+      # Use host.docker.internal to route backend container traffic to host-mapped container ports
+      - DOCKER_HOST_INTERNAL=host.docker.internal
+    extra_hosts:
+      # Route host.docker.internal to the host gateway IP
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      browser-image-builder:
+        condition: service_completed_successfully
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
